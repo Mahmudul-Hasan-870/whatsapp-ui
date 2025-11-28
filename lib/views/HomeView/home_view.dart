@@ -96,34 +96,52 @@ class HomeView extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           backgroundColor: const Color(0xFF075E55),
+          elevation: 0,
           title: Text(
             'WhatsApp',
             style: GoogleFonts.poppins(
-                color: Colors.white, fontSize: 20, letterSpacing: 0.5),
+              color: Colors.white,
+              fontSize: 22,
+              fontWeight: FontWeight.w500,
+              letterSpacing: 0.5,
+            ),
           ),
           actions: [
             IconButton(
-                onPressed: () {},
-                icon: const Icon(
-                  Icons.search,
-                  color: Colors.white,
-                )),
+              onPressed: () {},
+              icon: const Icon(
+                Icons.search,
+                color: Colors.white,
+                size: 24,
+              ),
+            ),
             IconButton(
-                onPressed: () {},
-                icon: const Icon(
-                  Icons.more_vert,
-                  color: Colors.white,
-                ))
+              onPressed: () {},
+              icon: const Icon(
+                Icons.more_vert,
+                color: Colors.white,
+                size: 24,
+              ),
+            ),
           ],
           bottom: TabBar(
             unselectedLabelColor: Colors.white70,
             labelColor: Colors.white,
             indicatorColor: Colors.white,
             indicatorSize: TabBarIndicatorSize.tab,
+            indicatorWeight: 3,
+            labelStyle: GoogleFonts.poppins(
+              fontSize: 13,
+              fontWeight: FontWeight.w500,
+            ),
+            unselectedLabelStyle: GoogleFonts.poppins(
+              fontSize: 13,
+            ),
             tabs: [
               const Tab(
                 icon: Icon(
                   Icons.camera_alt_rounded,
+                  size: 22,
                 ),
               ),
               Tab(
@@ -149,75 +167,191 @@ class HomeView extends StatelessWidget {
         ),
         floatingActionButton: FloatingActionButton(
           onPressed: () {},
-          backgroundColor: const Color(0xFF075E55),
+          backgroundColor: const Color(0xFF25D366),
+          elevation: 6,
           shape: const CircleBorder(),
           child: const Icon(
-            Icons.message,
+            Icons.chat,
             color: Colors.white,
+            size: 28,
           ),
         ),
         body: TabBarView(children: [
-          Center(child: Text("Camera")),
-          ListView.builder(
+          Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.camera_alt, size: 64, color: Colors.grey[400]),
+                const SizedBox(height: 16),
+                Text(
+                  'Camera',
+                  style: GoogleFonts.poppins(
+                    fontSize: 18,
+                    color: Colors.grey[600],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            color: Colors.white,
+            child: ListView.separated(
               itemCount: users.length,
+              separatorBuilder: (context, index) => Divider(
+                height: 1,
+                indent: 80,
+                color: Colors.grey[200],
+              ),
               itemBuilder: (context, index) {
                 final user = users[index];
-                return ListTile(
-                  onTap: () {
-                    Navigator.push(
+                return Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    onTap: () {
+                      Navigator.push(
                         context,
                         MaterialPageRoute(
                           builder: (context) => MessageScreen(
-                              name: user['name'],
-                              image: user['image']),
-                        ));
-                  },
-                  leading: CircleAvatar(
-                    backgroundImage: NetworkImage(user['image']),
-                  ),
-                  title: Text(
-                    user['name'],
-                    style: GoogleFonts.poppins(
-                        color: Colors.black, letterSpacing: 0.5),
-                  ),
-                  subtitle: Text(
-                    user['message'],
-                    style: GoogleFonts.poppins(
-                        color: Colors.black54, letterSpacing: 0.5),
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 1,
-                  ),
-                  trailing: Column(
-                    children: [
-                      Text(
-                        user['time'],
-                        style: GoogleFonts.poppins(
-                            color: const Color(0xFF10CE62), letterSpacing: 0.5),
+                            name: user['name'],
+                            image: user['image'],
+                          ),
+                        ),
+                      );
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 12,
                       ),
-                      const SizedBox(
-                        height: 5,
+                      child: Row(
+                        children: [
+                          Container(
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: Colors.grey[300]!,
+                                width: 1,
+                              ),
+                            ),
+                            child: CircleAvatar(
+                              radius: 28,
+                              backgroundImage: NetworkImage(user['image']),
+                            ),
+                          ),
+                          const SizedBox(width: 16),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        user['name'],
+                                        style: GoogleFonts.poppins(
+                                          color: Colors.black87,
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w500,
+                                          letterSpacing: 0.3,
+                                        ),
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                    Text(
+                                      user['time'],
+                                      style: GoogleFonts.poppins(
+                                        color: Colors.grey[600],
+                                        fontSize: 13,
+                                        letterSpacing: 0.3,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 4),
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        user['message'],
+                                        style: GoogleFonts.poppins(
+                                          color: Colors.grey[600],
+                                          fontSize: 14,
+                                          letterSpacing: 0.3,
+                                        ),
+                                        overflow: TextOverflow.ellipsis,
+                                        maxLines: 1,
+                                      ),
+                                    ),
+                                    if (user['number_of_messages'] > 0) ...[
+                                      const SizedBox(width: 8),
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 7,
+                                          vertical: 2,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: const Color(0xFF25D366),
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: Center(
+                                          child: Text(
+                                            user['number_of_messages'].toString(),
+                                            style: GoogleFonts.poppins(
+                                              color: Colors.white,
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
-                      user['number_of_messages'] == 0
-                          ? const SizedBox()
-                          : Container(
-                        width: 20,
-                        height: 20,
-                        decoration: const BoxDecoration(
-                            color: Color(0xFF10CE62),
-                            shape: BoxShape.circle),
-                        child: Center(
-                            child: Text(
-                              user['number_of_messages'].toString(),
-                              style: GoogleFonts.poppins(
-                                  color: Colors.white, letterSpacing: .5),
-                            )),
-                      )
-                    ],
+                    ),
                   ),
                 );
-              }),
-          Center(child: Text('Status')),
-          Center(child: Text('Calls'))
+              },
+            ),
+          ),
+          Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.circle, size: 64, color: Colors.grey[400]),
+                const SizedBox(height: 16),
+                Text(
+                  'Status',
+                  style: GoogleFonts.poppins(
+                    fontSize: 18,
+                    color: Colors.grey[600],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.phone, size: 64, color: Colors.grey[400]),
+                const SizedBox(height: 16),
+                Text(
+                  'Calls',
+                  style: GoogleFonts.poppins(
+                    fontSize: 18,
+                    color: Colors.grey[600],
+                  ),
+                ),
+              ],
+            ),
+          ),
         ]),
       ),
     );
